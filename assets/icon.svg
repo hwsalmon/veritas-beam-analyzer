@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d2b4e"/>
+      <stop offset="100%" style="stop-color:#1a4a7a"/>
+    </linearGradient>
+    <linearGradient id="curveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff"/>
+      <stop offset="100%" style="stop-color:#60c8f0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect x="0" y="0" width="256" height="256" rx="44" ry="44" fill="url(#bg)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#1e5080" stroke-width="1" opacity="0.6">
+    <line x1="128" y1="28" x2="128" y2="228"/>
+    <line x1="28"  y1="155" x2="228" y2="155"/>
+    <line x1="78"  y1="35"  x2="78"  y2="228" stroke-dasharray="4,6"/>
+    <line x1="178" y1="35"  x2="178" y2="228" stroke-dasharray="4,6"/>
+  </g>
+
+  <!-- Water tank outline (bottom rectangle) -->
+  <rect x="38" y="155" width="180" height="60" rx="4" ry="4"
+        fill="none" stroke="#2a6090" stroke-width="2" opacity="0.7"/>
+
+  <!-- Beam entering from top (two dashed vertical lines representing field edges) -->
+  <line x1="88"  y1="28" x2="88"  y2="100" stroke="#3a9ad9" stroke-width="1.5"
+        stroke-dasharray="6,5" opacity="0.8"/>
+  <line x1="168" y1="28" x2="168" y2="100" stroke="#3a9ad9" stroke-width="1.5"
+        stroke-dasharray="6,5" opacity="0.8"/>
+
+  <!-- Beam profile bell curve (the key graphic element) -->
+  <!-- Baseline at y=155, peak at y=52, half-width ~40px -->
+  <path d="M 30 155
+           L 55 155
+           C 65 155, 72 154, 80 150
+           C 90 145, 98 130, 107 112
+           C 114 97, 120 72, 128 52
+           C 136 72, 142 97, 149 112
+           C 158 130, 166 145, 176 150
+           C 184 154, 191 155, 201 155
+           L 226 155"
+        fill="none" stroke="url(#curveGrad)" stroke-width="5"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Peak dot with glow -->
+  <circle cx="128" cy="52" r="5" fill="white" filter="url(#glow)"/>
+
+  <!-- Central axis tick marks on baseline -->
+  <line x1="128" y1="148" x2="128" y2="162" stroke="white" stroke-width="2.5" opacity="0.9"/>
+
+  <!-- Detector dot on scan path (shown mid-depth) -->
+  <circle cx="128" cy="115" r="5" fill="#60c8f0" opacity="0.9" filter="url(#glow)"/>
+  <line x1="128" y1="52" x2="128" y2="148" stroke="#60c8f0" stroke-width="1.5"
+        stroke-dasharray="3,4" opacity="0.5"/>
+
+  <!-- "V" monogram at bottom of tank -->
+  <text x="128" y="206" font-family="'Arial', 'Helvetica', sans-serif"
+        font-size="36" font-weight="bold" fill="white"
+        text-anchor="middle" opacity="0.85" letter-spacing="1">V</text>
+</svg>
